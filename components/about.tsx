@@ -56,7 +56,7 @@ export function About() {
             <div
               key={cred.abbr}
               className="rounded-lg border border-border bg-bg2 p-5 pl-6"
-              style={{ borderLeft: "3px solid oklch(68% 0.13 65)" }}
+              style={{ borderLeft: "3px solid var(--theme-accent)" }}
             >
               <p className="font-mono text-lg font-bold text-accent">
                 {cred.abbr}

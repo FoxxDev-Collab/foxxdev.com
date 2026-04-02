@@ -9,7 +9,8 @@ export function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(circle, oklch(58% 0.010 85 / 15%) 1px, transparent 1px)",
+            "radial-gradient(circle, var(--theme-muted, oklch(58% 0.010 85)) 1px, transparent 1px)",
+          opacity: 0.15,
           backgroundSize: "32px 32px",
         }}
       />
