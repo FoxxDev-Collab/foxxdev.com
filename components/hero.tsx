@@ -1,84 +1,131 @@
-import { Mail } from "lucide-react"
-
-function GithubIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-    </svg>
-  )
-}
-
-function LinkedinIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
-    </svg>
-  )
-}
-
-const socialLinks = [
-  {
-    label: "GitHub",
-    href: "https://github.com/jeremiahprice",
-    Icon: GithubIcon,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/jeremiahprice",
-    Icon: LinkedinIcon,
-  },
-  {
-    label: "Email",
-    href: "mailto:jeremiah@foxxdev.com",
-    Icon: Mail,
-  },
-]
-
 export function Hero() {
   return (
     <section
-      id="about"
-      className="flex min-h-svh flex-col items-center justify-center px-6 pt-14"
+      id="hero"
+      className="relative overflow-hidden px-6 pt-28 pb-20 md:pt-36 md:pb-28"
     >
-      <div className="flex flex-col items-center gap-4 text-center">
-        <h1 className="font-mono text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-          JEREMIAH PRICE
-        </h1>
-        <p className="max-w-md text-lg text-muted-foreground">
-          Cybersecurity practitioner. Solo builder. Veteran.
-        </p>
-        <p className="font-mono text-sm tracking-widest text-muted-foreground">
-          <span>CISSP</span>
-          <span className="text-accent-amber"> · </span>
-          <span>CISM</span>
-          <span className="text-accent-amber"> · </span>
-          <span>TS/SCI</span>
-          <span className="text-accent-amber"> · </span>
-          <span>11B SSG</span>
-        </p>
-        <div className="mt-2 flex gap-4">
-          {socialLinks.map((link) => (
+      {/* Dot grid background */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, oklch(58% 0.010 85 / 15%) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-16">
+        {/* Left column */}
+        <div className="flex flex-col gap-6">
+          <p
+            className="font-mono text-sm tracking-wide text-muted"
+            style={{ animation: "fade-up 0.6s ease-out both" }}
+          >
+            Colorado Springs, CO &middot; Available for projects
+          </p>
+          <h1
+            className="text-4xl leading-[1.1] font-bold tracking-tight text-prose sm:text-5xl lg:text-6xl"
+            style={{ animation: "fade-up 0.6s ease-out 0.1s both" }}
+          >
+            I build software
+            <br />
+            that actually
+            <br />
+            gets used.
+          </h1>
+          <p
+            className="max-w-md text-lg leading-relaxed text-muted"
+            style={{ animation: "fade-up 0.6s ease-out 0.2s both" }}
+          >
+            Developer behind Bedrock and RailOps. I build platforms, tools, and
+            web presence for businesses that need it done right — and kept
+            running.
+          </p>
+          <div
+            className="flex gap-4"
+            style={{ animation: "fade-up 0.6s ease-out 0.3s both" }}
+          >
             <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.label}
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              href="#work"
+              className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-accent-lt"
             >
-              <link.Icon className="size-5" />
+              See the Work &rarr;
             </a>
-          ))}
+            <a
+              href="#contact"
+              className="rounded-md border border-border2 px-5 py-2.5 text-sm font-medium text-prose transition-colors hover:bg-bg2"
+            >
+              Work Together
+            </a>
+          </div>
+        </div>
+
+        {/* Right column — terminal card */}
+        <div
+          className="hidden md:block"
+          style={{ animation: "fade-up 0.6s ease-out 0.4s both" }}
+        >
+          <div className="rounded-lg border border-border bg-bg2 p-6 font-mono text-sm leading-relaxed shadow-2xl">
+            {/* Terminal dots */}
+            <div className="mb-4 flex gap-1.5">
+              <span className="size-3 rounded-full bg-faint/50" />
+              <span className="size-3 rounded-full bg-faint/50" />
+              <span className="size-3 rounded-full bg-faint/50" />
+            </div>
+
+            <div className="space-y-4 text-muted">
+              <div>
+                <p className="text-accent">$ whoami</p>
+                <p>
+                  &nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jeremiah
+                  Foxx
+                </p>
+                <p>
+                  &nbsp;&nbsp;role&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Developer
+                  &middot; CISSP &middot; CISM
+                </p>
+                <p>
+                  &nbsp;&nbsp;location&nbsp;&nbsp;Colorado Springs, CO
+                </p>
+              </div>
+
+              <div>
+                <p className="text-accent">$ ls ./projects</p>
+                <p>
+                  &nbsp;&nbsp;bedrock/&nbsp;&nbsp;&nbsp;CMMC compliance platform
+                </p>
+                <p>
+                  &nbsp;&nbsp;railops/&nbsp;&nbsp;&nbsp;Model railroad ops SaaS
+                </p>
+                <p>
+                  &nbsp;&nbsp;foxxdev/&nbsp;&nbsp;&nbsp;Web presence for
+                  businesses
+                </p>
+              </div>
+
+              <div>
+                <p className="text-accent">$ cat status.json</p>
+                <p>
+                  &nbsp;&nbsp;open_to&nbsp;&nbsp;&nbsp;web projects &middot;
+                  consulting
+                </p>
+                <p>
+                  &nbsp;&nbsp;stack&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Next.js
+                  &middot; Go &middot; AWS &middot; Vercel
+                </p>
+              </div>
+
+              <p>
+                <span className="text-accent">$ </span>
+                <span
+                  className="inline-block w-2 bg-accent"
+                  style={{ animation: "blink 1s step-end infinite" }}
+                >
+                  &nbsp;
+                </span>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

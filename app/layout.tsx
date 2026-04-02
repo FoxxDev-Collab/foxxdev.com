@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google"
 import type { Metadata } from "next"
+import { ThemeProvider } from "next-themes"
+import Script from "next/script"
+import { Analytics } from "@vercel/analytics/next"
 
 import "./globals.css"
 import { cn } from "@/lib/utils"
@@ -8,15 +11,15 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: "Foxx Dev — Jeremiah Price",
+  title: "FoxxDev — Jeremiah Foxx",
   description:
-    "Cybersecurity practitioner, solo builder, and veteran. Building Bedrock, ModelRailOps, and more.",
+    "Developer behind Bedrock and RailOps. I build platforms, tools, and web presence for businesses that need it done right — and kept running.",
   openGraph: {
-    title: "Foxx Dev — Jeremiah Price",
+    title: "FoxxDev — Jeremiah Foxx",
     description:
-      "Cybersecurity practitioner, solo builder, and veteran. Building Bedrock, ModelRailOps, and more.",
+      "Developer behind Bedrock and RailOps. I build platforms, tools, and web presence for businesses that need it done right — and kept running.",
     url: "https://foxxdev.com",
-    siteName: "Foxx Dev",
+    siteName: "FoxxDev",
     type: "website",
   },
 }
@@ -29,14 +32,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(
-        "dark antialiased",
-        geist.variable,
-        geistMono.variable,
-        "font-sans"
-      )}
+      className={cn(geist.variable, geistMono.variable, "font-sans")}
+      suppressHydrationWarning
     >
-      <body>{children}</body>
+      <body>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+        >
+          {children}
+        </ThemeProvider>
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+          strategy="lazyOnload"
+        />
+        <Analytics />
+      </body>
     </html>
   )
 }
